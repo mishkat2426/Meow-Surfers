@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cute Meow Surfers 🐾🎀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="ui-layer">
+    <!-- Visual Pause / Options Button during Gameplay -->
+    <button id="pause-btn" style="position: absolute; top: 20px; left: 20px; font-size: 28px; background: rgba(255,255,255,0.9); border: 4px solid #ff66b2; border-radius: 50%; width: 60px; height: 60px; cursor: pointer; padding: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: none; align-items: center; justify-content: center; z-index: 100; color: #ff3399; pointer-events: auto;">⏸</button>
+
+    <div id="stats-container">
+      <div id="score">Score: 0 <span id="multiplier-ui" style="display:none; color:#ffff00; text-shadow:none; font-size:24px;">⭐ x2</span></div>
+      <div id="coin-score">💖 0</div>
+      <div id="board-ui" style="color: #fff; font-size: 24px; font-weight: 900; margin-top: 5px; text-shadow: 2px 2px 0px #ff3366, -2px -2px 0 #ff3366, 2px -2px 0 #ff3366, -2px 2px 0 #ff3366, 2px 2px 0 #ff3366;">🛹 <span id="board-count">0</span></div>
+    </div>
+    
+    <div id="powerup-status" style="display: none;"></div>
+
+    <div id="game-over" style="display: none;">
+      <h1 style="color:#ff3366; text-shadow: 3px 3px 0 #fff;">CAUGHT! 🐶</h1>
+      <p style="font-size: 24px; font-weight: 900; color: #ff66b2;">Final Score: <span id="final-score" style="color: #ff3399;">0</span></p>
+      <p style="font-size: 24px; font-weight: 900; color: #ff66b2;">Pink Hearts: <span id="final-coins" style="color: #e69900;">0</span></p>
+      <div style="display:flex; justify-content:center; gap:15px; flex-wrap:wrap; margin-top:20px;">
+        <button id="restart-btn" style="padding: 12px 25px;">Try Again 🎀</button>
+        <button id="home-btn" style="padding: 12px 25px; background: linear-gradient(45deg, #33ccff, #80dfff); box-shadow: 0 8px 20px rgba(51, 204, 255, 0.5);">Home 🏠</button>
+      </div>
+    </div>
+
+    <div id="start-screen">
+      <h1>Meow Surfers</h1>
+      <h3 id="welcome-text" style="color:#ff3399; text-shadow: 2px 2px 0px #fff; font-size: 28px; margin: 0 0 10px 0;">Welcome, Player! 🐾</h3>
+      <ul class="instructions">
+        <li>◀️ ▶️ Swipe/Arrows to Switch Lanes</li>
+        <li>🔼 Swipe Up / Up Arrow to Jump</li>
+        <li>🔽 Swipe Down / Down Arrow to Roll</li>
+        <li style="color:#ff3399; font-weight:900;">🛹 Double-Tap / Spacebar for Hoverboard!</li>
+      </ul>
+      <p style="font-size: 18px; color: #ff66b2; font-weight: 900; margin: 15px 0;">Collect Hearts & Dodge Pastel Trains! ✨</p>
+      
+      <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+        <button id="start-btn">Play! 💖</button>
+        <button id="profile-btn">👤 Profile</button>
+        <button id="shop-btn">🛒 Shop</button>
+        <button id="cheat-menu-btn" style="background: linear-gradient(45deg, #ab47bc, #e1bee7); box-shadow: 0 8px 20px rgba(171, 71, 188, 0.5);">🎁 Cheats</button>
+      </div>
+      
+      <p style="margin-top: 25px; font-size: 18px; color: #ff3399; font-weight: 900; letter-spacing: 1px; text-shadow: 1px 1px 0px #fff;">Created by Mishkat 💖</p>
+    </div>
+
+    <!-- Shop Modal -->
+    <div id="shop-modal" style="display: none;">
+      <h2>Meow Surfers Store 🛍️</h2>
+      <p style="font-weight:900; color:#ff66b2; font-size:26px; margin: 10px 0; text-shadow: 1px 1px 0px #fff;">Vault: <span id="shop-vault">0</span> 💖</p>
+      
+      <div class="shop-items">
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#ff9933; font-size: 20px;">Ginger Kitty 🐈</h3>
+          <p style="margin:5px 0 10px; color:#666;">A cute orange tabby!</p>
+          <button id="btn-ginger-skin" class="buy-btn">Buy (500 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#ff3399; font-size: 20px;">Bubblegum Kitty 🎀</h3>
+          <p style="margin:5px 0 10px; color:#666;">Fabulous hot pink fur!</p>
+          <button id="btn-pink-skin" class="buy-btn">Buy (800 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#444; font-size: 20px;">Shadow Kitty 🐈‍⬛</h3>
+          <p style="margin:5px 0 10px; color:#666;">Stealthy black coat!</p>
+          <button id="btn-shadow-skin" class="buy-btn">Buy (1000 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#99ccff; font-size: 20px;">Crystal Kitty 💎</h3>
+          <p style="margin:5px 0 10px; color:#666;">Ice cold glowing blue!</p>
+          <button id="btn-crystal-skin" class="buy-btn">Buy (1500 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#ab47bc; font-size: 20px;">Galaxy Kitty 🌌</h3>
+          <p style="margin:5px 0 10px; color:#666;">Deep cosmic purple!</p>
+          <button id="btn-galaxy-skin" class="buy-btn">Buy (2000 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#ffd700; font-size: 20px;">Royal Kitty 👑</h3>
+          <p style="margin:5px 0 10px; color:#666;">Solid shimmering gold!</p>
+          <button id="btn-gold-skin" class="buy-btn">Buy (3000 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#ff0033; font-size: 20px;">Demon Kitty 😈</h3>
+          <p style="margin:5px 0 10px; color:#666;">Sinister blood red!</p>
+          <button id="btn-demon-skin" class="buy-btn">Buy (4000 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#00ffff; font-size: 20px;">Angel Kitty 👼</h3>
+          <p style="margin:5px 0 10px; color:#666;">Pure glowing divine energy!</p>
+          <button id="btn-angel-skin" class="buy-btn">Buy (5000 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#ff3366; font-size: 20px;">Hoverboard 🛹</h3>
+          <p style="margin:5px 0 10px; color:#666;">Shields you from 1 crash!</p>
+          <button id="btn-buy-board" class="buy-btn">Buy (300 💖)</button>
+        </div>
+        <div class="shop-item">
+          <h3 style="margin-top:0; color:#33ccff; font-size: 20px;">Super Magnet 🧲</h3>
+          <p style="margin:5px 0 10px; color:#666;">+5s Magnet Pull</p>
+          <button id="btn-magnet-up" class="buy-btn">Buy (1000 💖)</button>
+        </div>
+      </div>
+      
+      <button id="close-shop-btn" style="font-size: 20px; padding: 12px 30px;">Close 🎀</button>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" style="display: none;">
+      <h2>Your Profile 💕</h2>
+      <label style="color:#ff3399; font-weight:900; font-size:22px;">Player Name:</label>
+      <br>
+      <input type="text" id="player-name" placeholder="Enter name" maxlength="12" autocomplete="off" spellcheck="false" style="margin-top:10px;">
+      <div class="stats-box">
+        <p>🏆 High Score: <span id="high-score-display" style="color:#ff3399;">0</span></p>
+        <p>💖 Vault Hearts: <span id="total-coins-display" style="color:#ff66b2;">0</span></p>
+      </div>
+      
+      <button id="close-profile-btn" style="font-size: 20px; padding: 12px 40px;">Save ✨</button>
+    </div>
+
+    <!-- Cheat Modal -->
+    <div id="cheat-modal" style="display: none; background: rgba(255, 240, 245, 0.95); padding: 30px; border-radius: 35px; border: 6px solid #ab47bc; text-align: center; pointer-events: auto; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255,255,255,0.8); backdrop-filter: blur(12px); max-width: 90%; z-index: 30; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);">
+      <h2 style="color: #ab47bc; margin-top: 0; font-size: 32px; margin-bottom: 5px; text-shadow: 2px 2px 0px #fff;">Enter Cheat Code 🎁</h2>
+      <input type="text" id="cheat-code-input-main" placeholder="Secret..." autocomplete="off" spellcheck="false" style="width:70%; font-size:20px; padding:12px; border-radius:15px; border:4px solid #e1bee7; outline:none; text-align:center; color:#ab47bc; font-weight:900; background:rgba(255,255,255,0.9); margin-top:10px;">
+      <br><br>
+      <button id="btn-submit-cheat-main" style="background: linear-gradient(45deg, #ab47bc, #ff66b2); box-shadow: 0 8px 20px rgba(171, 71, 188, 0.5);">Redeem ✨</button>
+      <br><br>
+      <button id="close-cheat-btn" style="font-size: 18px; padding: 10px 30px; background: linear-gradient(45deg, #ddccdd, #cccccc); box-shadow: none; border: 3px solid #bbb;">Close</button>
+    </div>
+  </div>
+  <canvas id="game-canvas"></canvas>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

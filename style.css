@@ -1,0 +1,61 @@
+body, html {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background-color: #ffb3c6; font-family: 'Nunito', sans-serif;
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+#game-canvas { display: block; width: 100%; height: 100%; outline: none; }
+#ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10; }
+
+#stats-container { position: absolute; top: 20px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; pointer-events: auto; }
+#score, #coin-score { color: #fff; font-size: 32px; font-weight: 900; text-shadow: 3px 3px 0px #ff3399, -2px -2px 0 #ff3399, 2px -2px 0 #ff3399, -2px 2px 0 #ff3399, 2px 2px 0 #ff3399; margin-bottom: 5px; margin-top: 0; letter-spacing: 1px; }
+#coin-score { text-shadow: 3px 3px 0px #e69900, -2px -2px 0 #e69900, 2px -2px 0 #e69900, -2px 2px 0 #e69900, 2px 2px 0 #e69900; }
+#powerup-status { position: absolute; top: 130px; right: 20px; color: #fff; font-size: 24px; font-weight: 900; text-shadow: 3px 3px 0px #33ccff, -2px -2px 0 #33ccff, 2px -2px 0 #33ccff, -2px 2px 0 #33ccff, 2px 2px 0 #33ccff; animation: pulse 1s infinite alternate; }
+
+@keyframes pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.1); opacity: 1; } }
+
+#start-screen, #game-over, #profile-modal, #shop-modal { 
+  background: rgba(255, 240, 245, 0.95); padding: 30px; border-radius: 35px; 
+  border: 6px solid #ff66b2; text-align: center; pointer-events: auto; 
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255,255,255,0.8); 
+  backdrop-filter: blur(12px); max-width: 90%; max-height: 85vh; overflow-y: auto;
+}
+#start-screen::-webkit-scrollbar, #shop-modal::-webkit-scrollbar { width: 8px; }
+#start-screen::-webkit-scrollbar-thumb, #shop-modal::-webkit-scrollbar-thumb { background: #ff99cc; border-radius: 10px; }
+
+#profile-modal, #shop-modal { z-index: 20; min-width: 320px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#shop-modal { border-color: #33ccff; width: 95%; max-width: 650px; }
+#shop-modal h2 { color: #33ccff; margin-top: 0; font-size: 40px; margin-bottom: 5px; text-shadow: 2px 2px 0px #fff; }
+.shop-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; max-height: 50vh; overflow-y: auto; padding: 10px; }
+.shop-items::-webkit-scrollbar { width: 8px; }
+.shop-items::-webkit-scrollbar-thumb { background: #33ccff; border-radius: 10px; }
+.shop-item { background: rgba(255,255,255,0.95); padding: 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; border: 3px solid #ffe6f2; transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); display: flex; flex-direction: column; justify-content: space-between; }
+.shop-item:hover { transform: translateY(-5px) scale(1.05); border-color: #ff99cc; box-shadow: 0 10px 25px rgba(255, 153, 204, 0.3); z-index: 5; }
+.buy-btn { margin: 10px 0 0 !important; font-size: 16px !important; padding: 10px 15px !important; background: linear-gradient(45deg, #ff3399, #ff66b2) !important; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: 900; box-shadow: 0 5px 15px rgba(255, 102, 178, 0.4); text-transform: uppercase; }
+.buy-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+.btn-disabled { background: linear-gradient(45deg, #ddccdd, #cccccc) !important; box-shadow: none !important; cursor: not-allowed; border: 3px solid #bbb !important; }
+.btn-equipped { background: linear-gradient(45deg, #ffcc00, #ffeb3b) !important; color: #cc6600 !important; box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4) !important;}
+
+#profile-modal h2 { color: #ff3399; margin-top: 0; font-size: 40px; margin-bottom: 5px; text-shadow: 2px 2px 0px #fff; }
+#profile-modal input { font-size: 22px; padding: 12px; border-radius: 15px; border: 4px solid #ffb3d9; outline: none; text-align: center; width: 80%; font-family: 'Nunito', sans-serif; color: #ff3399; font-weight: 900; background: rgba(255,255,255,0.9); transition: 0.3s; }
+#profile-modal input:focus { border-color: #ff3399; transform: scale(1.05); }
+.stats-box { background: rgba(255,255,255,0.9); padding: 20px; border-radius: 18px; margin: 25px 0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: left; border: 3px solid #ffe6f2;}
+.stats-box p { margin: 12px 0; font-size: 22px; font-weight: 900; color: #444; }
+
+h1 { color: #fff; margin-top: 0; font-size: 52px; letter-spacing: 2px; text-shadow: 4px 4px 0px #ff3399, -2px -2px 0 #ff3399, 2px -2px 0 #ff3399, -2px 2px 0 #ff3399, 2px 2px 0 #ff3399; margin-bottom: 5px; }
+.instructions { list-style: none; padding: 15px; color: #555; font-size: 16px; font-weight: 800; text-align: left; margin: 10px 0; display: inline-block; background: rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 3px dashed #ff99cc;}
+.instructions li { margin: 8px 0; }
+button { padding: 15px 30px; font-size: 20px; color: #fff; background: linear-gradient(45deg, #ff3399, #ff66b2); border: 4px solid #fff; border-radius: 40px; cursor: pointer; transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28); font-weight: 900; box-shadow: 0 8px 20px rgba(255, 102, 178, 0.5); text-transform: uppercase; letter-spacing: 1px;}
+button:hover { transform: scale(1.1); filter: brightness(1.1); }
+button:active { transform: scale(0.95); }
+
+#profile-btn { background: linear-gradient(45deg, #ff99cc, #ffb3d9); box-shadow: 0 8px 20px rgba(255, 153, 204, 0.5); }
+#shop-btn { background: linear-gradient(45deg, #33ccff, #80dfff); box-shadow: 0 8px 20px rgba(51, 204, 255, 0.5); animation: float 3s ease-in-out infinite; }
+
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0px); } }
+
+@media (min-width: 768px) {
+  #score, #coin-score { font-size: 38px; }
+  h1 { font-size: 64px; }
+  .instructions { padding: 20px 30px; font-size: 20px; }
+  button { padding: 18px 45px; font-size: 28px; }
+}
